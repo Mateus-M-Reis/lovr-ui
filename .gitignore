@@ -1,0 +1,4 @@
+example/libs/
+*.apk
+*.love
+.DS_Store
