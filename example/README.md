@@ -1,4 +1,4 @@
-# Exemplo
+# Example
 
 ```bash
 cd libs/ui/example
@@ -6,6 +6,6 @@ cd libs/ui/example
 lovr .
 ```
 
-`setup.sh` cria o link `example/libs/ui -> ../..`; o `main.lua` faz
-`require('libs.ui')`. Em Windows, copie a biblioteca para `example/libs/ui`
-em vez de usar o link.
+`setup.sh` creates the `example/libs/ui -> ../..` symlink; `main.lua` calls
+`require('libs.ui')`. On Windows, copy the library into `example/libs/ui`
+instead of using the symlink.

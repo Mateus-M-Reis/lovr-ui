@@ -1,69 +1,64 @@
 # UI
 
-[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 [![LÖVR](https://img.shields.io/badge/L%C3%96VR-0.19-blue.svg)](https://lovr.org)
 
-Kit de widgets em espaço de mundo para [LÖVR](https://lovr.org), feito para os
-apps de espiritualidade do estúdio Poder da Planta — e aberto para quem quiser
-usar.
+World-space widget kit for [LÖVR](https://lovr.org), built for Poder da Planta's
+spirituality apps — and open for anyone to use.
 
-Repositório: <https://github.com/Mateus-M-Reis/lovr-ui>
+Repository: <https://github.com/Mateus-M-Reis/lovr-ui>
 
-- Painéis com cantos arredondados desenhados por shader SDF
-- Texto com quebra automática, fontes TTF e alinhamentos
-- Botões, controles −/+, alternadores, sliders, barras e abas
-- Layout vertical que cresce com o conteúdo
-- Funciona com mouse (desktop) e com raios de controlador (VR)
-- Tema configurável: cores, fontes, escalas, raio e espaçamentos
-- Sem assets obrigatórios: com o tema padrão usa a fonte embutida do LÖVR
+**English** | [Português](README.pt-BR.md)
 
-Licença MIT. Versão 0.2.1. Testado com LÖVR 0.19.
+- Rounded panels drawn with an SDF shader
+- Wrapped text, TTF fonts and alignment
+- Buttons, −/+ controls, toggles, sliders, progress bars and tabs
+- Vertical layout that grows with content
+- Works with a mouse (desktop) and controller rays (VR)
+- Configurable theme: colors, fonts, scales, radius and spacing
+- No required assets: the default theme uses LÖVR's built-in font
 
-## English
+MIT License. Version 0.2.1. Tested with LÖVR 0.19.
 
-World-space widget kit for LÖVR: SDF panels, wrapped text, buttons, sliders,
-tabs, text fields, virtual keyboards and responsive panel distance. MIT.
-Portuguese docs below; runnable example in `example/`.
+![UI example](docs/example.png)
 
-![Exemplo da UI](docs/example.png)
+## Installation
 
-## Instalação
-
-Como submódulo, dentro de um projeto LÖVR:
+As a submodule, inside a LÖVR project:
 
 ```bash
 git submodule add https://github.com/Mateus-M-Reis/lovr-ui.git libs/ui
 ```
 
-Ou copie/clone a pasta para `libs/ui` e use:
+Or copy/clone the folder into `libs/ui` and use:
 
 ```lua
 local UI = require('libs.ui')
 ```
 
-A biblioteca descobre o próprio prefixo a partir do nome do módulo, então
-também funciona como pasta independente:
+The library discovers its own prefix from the module name, so it also works as
+a standalone folder:
 
 ```lua
 local UI = require('ui')
 ```
 
-Nada é copiado em tempo de execução: o LÖVR enxerga apenas a pasta do projeto,
-então `libs/ui` (ou `ui/`) precisa estar dentro dele.
+Nothing is copied at runtime: LÖVR only sees the project folder, so `libs/ui`
+(or `ui/`) must live inside it.
 
-## Exemplo
+## Example
 
 ```bash
 cd libs/ui/example
-./setup.sh     # cria o link libs/ui -> ../..
+./setup.sh     # creates the libs/ui -> ../.. symlink
 lovr .
 ```
 
-O exemplo usa apenas a fonte padrão e mostra painel, botões, controle, slider,
-abas e interação por mouse. Em Windows, copie a pasta da biblioteca para
-`example/libs/ui` em vez do link.
+The example uses only the default font and demonstrates a panel, buttons, a
+control, a slider, tabs and mouse interaction. On Windows, copy the library
+folder to `example/libs/ui` instead of using the symlink.
 
-## Uso
+## Usage
 
 ```lua
 local UI = require('libs.ui')
@@ -80,9 +75,9 @@ function lovr.load()
 
   painel = UI.Painel.new({ w = 1.0, h = 1.0, pos = vector(0, 1.5, -1.6) })
   painel:titulo('UI')
-  painel:subtitulo('widgets em espaço de mundo')
-  painel:texto('Um painel com texto, botões e controles.')
-  painel:botao('Fazer algo', function() print('oi') end, { destaque = true })
+  painel:subtitulo('world-space widgets')
+  painel:texto('A panel with text, buttons and controls.')
+  painel:botao('Do something', function() print('hi') end, { destaque = true })
   painel:finalizar()
 end
 
@@ -93,79 +88,80 @@ function lovr.draw(pass)
 end
 ```
 
-## Interação
+## Interaction
 
 ```lua
--- a cada frame, com um raio em espaço de mundo
-local acertou = painel:apontar(origem, direcao)  -- define o hover
-if acertou and botaoPressionado then
-  painel:clicar()                                 -- dispara a ação sob o cursor
+-- every frame, with a world-space ray
+local hit = painel:apontar(origin, direction)  -- updates hover
+if hit and buttonPressed then
+  painel:clicar()                             -- fires the action under the cursor
 end
 ```
 
-O painel também expõe `intersecao(origem, direcao)` (retorna x, y, t no espaço local)
-e `atualizar(dt)` para o fade.
+The panel also exposes `intersecao(origin, direction)` (returns x, y, t in local
+space) and `atualizar(dt)` for the fade.
 
 ## Widgets
 
-| Método | Descrição |
+| Method | Description |
 |---|---|
-| `titulo(texto, opts)` | título com a fonte de título |
-| `subtitulo(texto, opts)` | linha de destaque |
-| `texto(texto, opts)` | parágrafo com quebra automática |
-| `rotulo(texto, opts)` | rótulo pequeno em caixa alta |
-| `hebraico(texto, opts)` | texto com a fonte `hebraico`, alinhado à direita |
-| `hebraicoCanto(texto, opts)` | o mesmo, ancorado no canto superior direito |
-| `divisor()` | linha horizontal |
-| `espaco(altura)` | respiro vertical |
-| `botao(rotulo, acao, opts)` | botão; `opts.destaque`, `opts.altura`, `opts.escala` |
-| `controle(rotulo, valor, menos, mais)` | linha com − / valor / + |
-| `alternar(rotulo, valor, aoMudar)` | interruptor |
-| `slider(rotulo, valor, min, max, aoMudar)` | trilha clicável |
-| `barra(fracao, opts)` | barra de progresso |
-| `abas(itens, ativo, aoMudar)` | abas horizontais |
-| `campo(rotulo, valor, aoMudar, opts)` | campo de texto (digitado pelo teclado) |
-| `grade(itens, colunas, aoClicar, opts)` | grade de teclas/botões; `opts.selecionado(item)` destaca |
-| `botaoFechar(acao)` | × no canto superior direito |
-| `finalizar()` | ajusta a altura ao conteúdo |
-| `desenhar(pass)` | desenha o painel |
+| `titulo(text, opts)` | title using the title font |
+| `subtitulo(text, opts)` | highlight line |
+| `texto(text, opts)` | wrapped paragraph |
+| `rotulo(text, opts)` | small uppercase label |
+| `hebraico(text, opts)` | text with the `hebraico` font, right-aligned |
+| `hebraicoCanto(text, opts)` | same, anchored to the top-right corner |
+| `divisor()` | horizontal rule |
+| `espaco(height)` | vertical spacing |
+| `botao(label, action, opts)` | button; `opts.destaque`, `opts.altura`, `opts.escala` |
+| `controle(label, value, minus, plus)` | row with − / value / + |
+| `alternar(label, value, onChange)` | toggle |
+| `slider(label, value, min, max, onChange)` | clickable track |
+| `barra(fraction, opts)` | progress bar |
+| `abas(items, active, onChange)` | horizontal tabs |
+| `campo(label, value, onChange, opts)` | text field (typed with the keyboard) |
+| `grade(items, columns, onClick, opts)` | key/button grid; `opts.selecionado(item)` highlights |
+| `botaoFechar(action)` | × in the top-right corner |
+| `finalizar()` | fit the panel height to its content |
+| `desenhar(pass)` | draw the panel |
 
-## Entrada de texto
+## Text input
 
-O campo usa o teclado do sistema. Encaminhe os eventos do LÖVR:
+The field uses the system keyboard. Forward the LÖVR events:
 
 ```lua
-function lovr.textinput(texto)
-  painel:textoDigitado(texto)
+function lovr.textinput(text)
+  painel:textoDigitado(text)
 end
 
-function lovr.keypressed(tecla)
-  if painel:tecla(tecla) then return end
-  -- demais atalhos
+function lovr.keypressed(key)
+  if painel:tecla(key) then return end
+  -- other shortcuts
 end
 ```
 
-Clique num campo para ativá-lo; `Enter` confirma e `Backspace` apaga
-(respeitando UTF-8).
+Click a field to focus it; `Enter` confirms and `Backspace` deletes
+(UTF-8 aware).
 
-## Tema
+## Theme
 
 ```lua
 UI.definirTema(UI.Tema.new({
-  fontes = { titulo = fonteTitulo, corpo = fonteCorpo, hebraico = fonteHebraico },
+  fontes = { titulo = titleFont, corpo = bodyFont, hebraico = hebrewFont },
   escala = { titulo = 0.066, texto = 0.026, rotulo = 0.02 },
   cores  = { painel = '#0e0e19', borda = '#4a3f6b', ouro = '#e6c47a' },
   raio = 0.045, pad = 0.055, gap = 0.008
 }))
 ```
 
-Cores podem ser hex (`'#rrggbb'`) ou tabelas lineares `{r, g, b, a}`.
-`tema:cor(nome, alfa)` devolve uma tabela pronta para `pass:setColor` ou `opts.cor`.
+Colors can be hex (`'#rrggbb'`) or linear tables `{r, g, b, a}`.
+`tema:cor(name, alpha)` returns a table ready for `pass:setColor` or `opts.cor`.
 
-## Responsividade
+## Responsiveness
 
-`UI.distancia(largura, altura, fov, margem)` devolve a distância em que um painel
-cabe inteiro na tela (considerando o aspecto atual). Use depois de `finalizar()`:
+`UI.distancia(width, height, fov, margin)` returns the distance at which a panel
+fits entirely on screen (taking the current aspect ratio into account). Use it
+after `finalizar()`:
 
 ```lua
 painel:finalizar()
@@ -173,24 +169,24 @@ local d = UI.distancia(painel.w, painel.h, 55, 0.05)
 painel.pos = camera + forward * math.max(1.3, d)
 ```
 
-## Limitações
+## Limitations
 
-- Sem rolagem: o painel cresce para caber no conteúdo. Conteúdo maior que a tela
-  precisa ser dividido em páginas/abas.
-- O slider responde a clique (não a arraste contínuo) nesta versão.
+- No scrolling: the panel grows to fit its content. Content larger than the
+  screen must be split into pages or tabs.
+- The slider responds to clicks (not continuous dragging) in this version.
 
-## Compatibilidade
+## Compatibility
 
-- Alvo: **LÖVR 0.19** (desktop e VR).
-- O LÖVR 0.18 não é drop-in: vetores temporários e a API de projeção mudam.
-- Sem dependências externas; a fonte padrão do LÖVR é usada quando nenhuma
-  fonte é configurada.
+- Target: **LÖVR 0.19** (desktop and VR).
+- LÖVR 0.18 is not drop-in: temporary vectors and the projection API differ.
+- No external dependencies; LÖVR's default font is used when no font is
+  configured.
 
-## Contribuições
+## Contributing
 
-Issues e pull requests são bem-vindos. Mantenha o estilo do código, rode
-`tools/check.sh` e descreva a mudança no `CHANGELOG.md`.
+Issues and pull requests are welcome. Keep the code style, run
+`tools/check.sh` and describe the change in `CHANGELOG.md`.
 
-## Licença
+## License
 
-MIT. Veja [`LICENSE`](LICENSE).
+MIT. See [`LICENSE`](LICENSE).
